@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NEXUSLINK SOLUTIONS | Secure Internet Portal</title>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0B0F1C;
+            min-height: 100vh;
+            padding: 24px 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 640px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand-icon {
+            background: linear-gradient(135deg, #00E5FF, #007BFF);
+            width: 70px;
+            height: 70px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            box-shadow: 0 12px 24px rgba(0, 229, 255, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.02); opacity: 0.9; }
+        }
+
+        .brand-icon i {
+            font-size: 34px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #00E5FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .tagline {
+            color: #8E9AAF;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-top: 6px;
+        }
+
+        .portal-card {
+            background: rgba(18, 25, 45, 0.85);
+            backdrop-filter: blur(14px);
+            border-radius: 36px;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .tabs {
+            display: flex;
+            background: rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 16px 12px;
+            text-align: center;
+            font-weight: 700;
+            color: #9aa4bf;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .tab i {
+            margin-right: 8px;
+        }
+
+        .tab.active {
+            color: #00E5FF;
+            background: rgba(0, 229, 255, 0.1);
+            border-bottom: 2px solid #00E5FF;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 28px 24px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeSlide 0.3s ease;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modern-input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 60px;
+            color: white;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .modern-input:focus {
+            outline: none;
+            border-color: #00E5FF;
+            box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.2);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.1s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, #00E5FF, #007BFF);
+            color: #0B0F1C;
+            box-shadow: 0 6px 14px rgba(0, 229, 255, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .packages-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 28px 0 20px;
+            color: #00E5FF;
+            font-weight: 700;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 22px;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 540px) {
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+            .tab-content {
+                padding: 20px 18px;
+            }
+        }
+
+        .package-card {
+            background: rgba(12, 18, 32, 0.75);
+            border-radius: 28px;
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            transition: all 0.2s;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .package-card.active {
+            border-color: #00E5FF;
+            background: rgba(0, 229, 255, 0.08);
+            box-shadow: 0 6px 16px rgba(0, 229, 255, 0.2);
+        }
+
+        .package-card.trial-highlight {
+            border-color: #BB86FC;
+            background: rgba(187, 134, 252, 0.08);
+        }
+
+        .package-main {
+            padding: 18px 16px;
+        }
+
+        .package-name-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .package-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .package-price {
+            font-weight: 800;
+            background: rgba(0, 0, 0, 0.45);
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #00E5FF;
+        }
+
+        .duration-action-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .duration-info {
+            font-size: 0.8rem;
+            color: #A0AABF;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .inline-action-btn {
+            background: linear-gradient(95deg, #FFB347, #FF7700);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.1s;
+            white-space: nowrap;
+        }
+
+        .inline-action-btn:active {
+            transform: scale(0.96);
+        }
+
+        .trial-action-btn {
+            background: linear-gradient(95deg, #BB86FC, #9C27B0);
+        }
+
+        .message-banner {
+            padding: 12px 16px;
+            border-radius: 60px;
+            margin: 16px 0 0;
+            display: none;
+            font-size: 0.85rem;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+        }
+
+        .help-guidance-card {
+            background: rgba(255, 100, 0, 0.12);
+            border-left: 4px solid #FFB347;
+            border-radius: 20px;
+            padding: 16px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .help-guidance-card h4 {
+            color: #FFB347;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .help-guidance-card p {
+            color: #ccc;
+            font-size: 0.8rem;
+            margin: 8px 0;
+            line-height: 1.4;
+        }
+
+        .help-contact {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 10px;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .help-contact a {
+            color: #00E5FF;
+            text-decoration: none;
+        }
+
+        .support-footer {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 0.8rem;
+            color: #7e8aa8;
+        }
+
+        .support-footer a {
+            color: #00E5FF;
+            text-decoration: none;
+            margin: 0 6px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.94);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.2s, opacity 0.2s;
+        }
+
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-container {
+            background: rgba(18, 25, 45, 0.98);
+            border-radius: 36px;
+            border: 1px solid rgba(0, 229, 255, 0.5);
+            width: 90%;
+            max-width: 400px;
+            padding: 28px 24px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6);
+            transform: scale(0.95);
+            transition: transform 0.2s;
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: scale(1);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00E5FF;
+            text-align: center;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .modal-detail {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 24px;
+            padding: 16px;
+            margin: 16px 0;
+            color: white;
+        }
+
+        .modal-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: #e0e0e0;
+        }
+
+        .modal-row strong {
+            color: white;
+        }
+
+        .modal-total {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #00E5FF;
+            text-align: right;
+            margin-top: 8px;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            border-radius: 60px;
+            color: white;
+            font-size: 1rem;
+            margin: 12px 0;
+        }
+
+        .modal-input:focus {
+            outline: none;
+            border-color: #00E5FF;
+        }
+
+        .payment-network-row {
+            display: flex;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .network-option {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(0, 229, 255, 0.3);
+            border-radius: 60px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.1s;
+            color: #ccc;
+            font-weight: 600;
+        }
+
+        .network-option i {
+            margin-right: 6px;
+        }
+
+        .network-option.active {
+            background: rgba(0, 229, 255, 0.2);
+            border-color: #00E5FF;
+            color: #00E5FF;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 60px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .modal-btn-primary {
+            background: linear-gradient(95deg, #00E5FF, #007BFF);
+            color: #0B0F1C;
+        }
+
+        .modal-btn-danger {
+            background: rgba(255, 80, 80, 0.3);
+            color: white;
+        }
+
+        .modal-btn-success {
+            background: linear-gradient(95deg, #00ff88, #00b3cc);
+            color: #0B0F1C;
+        }
+
+        .modal-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .progress-bar-bg {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #00E5FF, #007BFF);
+            transition: width 0.25s;
+        }
+
+        .activation-summary {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 28px;
+            padding: 20px;
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        .activation-summary .summary-package {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #00E5FF;
+            margin-bottom: 8px;
+        }
+
+        .voucher-code-display {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 12px;
+            border-radius: 40px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            color: white !important;
+            font-weight: bold;
+            word-break: break-all;
+        }
+
+        .voucher-code-display strong {
+            color: #00E5FF;
+        }
+
+        .voucher-code-display span {
+            color: white !important;
+        }
+
+        .summary-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .summary-btn {
+            background: rgba(0, 229, 255, 0.15);
+            border: 1px solid rgba(0, 229, 255, 0.5);
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: white;
+        }
+
+        .summary-btn:hover {
+            background: rgba(0, 229, 255, 0.3);
+        }
+
+        .close-modal-btn {
+            background: linear-gradient(95deg, #FFB347, #FF7700);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            color: white;
+        }
+
+        .close-modal-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="brand-header">
+        <div class="brand-icon"><i class="fas fa-shield-alt"></i></div>
+        <h1>NEXUSLINK SOLUTIONS</h1>
+        <p class="tagline">SECURE · RELIABLE · FAST</p>
+    </div>
+    <div class="portal-card">
+        <div class="tabs">
+            <div class="tab active" data-tab="login"><i class="fas fa-sign-in-alt"></i> LOGIN</div>
+            <div class="tab" data-tab="admin"><i class="fas fa-cog"></i> ADMIN</div>
+        </div>
+
+        <div id="login-tab" class="tab-content active">
+            <div style="margin-bottom: 20px;">
+                <input type="text" id="voucherInput" class="modern-input" placeholder="Enter voucher / Tekamu kodi">
+            </div>
+            <button class="btn btn-primary" id="connectVoucherBtn"><i class="fas fa-plug"></i> CONNECT NOW</button>
+
+            <div class="packages-heading"><i class="fas fa-box-open"></i> INTERNET PACKAGES</div>
+
+            <div id="trialCard" class="package-card trial-highlight" data-pkg="trial">
+                <div class="package-main">
+                    <div class="package-name-row">
+                        <span class="package-name">FREE TRIAL</span>
+                        <span class="package-price">UGX 0</span>
+                    </div>
+                    <div class="duration-action-row">
+                        <div class="duration-info"><i class="far fa-clock"></i> 15 Minutes</div>
+                        <button class="inline-action-btn trial-action-btn" id="freeTrialActionBtn"><i class="fas fa-bolt"></i> ACTIVATE</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="packages-grid">
+                <div class="package-card" data-pkg="guest">
+                    <div class="package-main">
+                        <div class="package-name-row"><span class="package-name">GUEST</span><span class="package-price">UGX 800</span></div>
+                        <div class="duration-action-row">
+                            <div class="duration-info"><i class="far fa-hourglass-half"></i> 12 Hours</div>
+                            <button class="inline-action-btn action-pay-btn"><i class="fas fa-shopping-cart"></i> PAY</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="package-card" data-pkg="bronze">
+                    <div class="package-main">
+                        <div class="package-name-row"><span class="package-name">BRONZE</span><span class="package-price">UGX 1,500</span></div>
+                        <div class="duration-action-row">
+                            <div class="duration-info"><i class="far fa-sun"></i> 24 Hours</div>
+                            <button class="inline-action-btn action-pay-btn"><i class="fas fa-shopping-cart"></i> PAY</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="package-card" data-pkg="silver">
+                    <div class="package-main">
+                        <div class="package-name-row"><span class="package-name">SILVER</span><span class="package-price">UGX 8,000</span></div>
+                        <div class="duration-action-row">
+                            <div class="duration-info"><i class="fas fa-calendar-week"></i> 7 Days</div>
+                            <button class="inline-action-btn action-pay-btn"><i class="fas fa-shopping-cart"></i> PAY</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="package-card" data-pkg="gold">
+                    <div class="package-main">
+                        <div class="package-name-row"><span class="package-name">GOLD ⭐</span><span class="package-price">UGX 30,000</span></div>
+                        <div class="duration-action-row">
+                            <div class="duration-info"><i class="fas fa-crown"></i> 30 Days</div>
+                            <button class="inline-action-btn action-pay-btn"><i class="fas fa-credit-card"></i> PAY</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="helpGuidanceCard" class="help-guidance-card">
+                <h4><i class="fas fa-info-circle"></i> Please check your phone to enter pin</h4>
+                <p><strong>Please wait as we verify your transaction.</strong></p>
+                <p>1. If money was deducted from your phone, but voucher not provided</p>
+                <p>2. Sometimes transactions take about 2 minutes.</p>
+                <p>3. Upon successful payment, you will receive a voucher via sms and or whatsapp.</p>
+                <div class="help-contact">
+                    <i class="fas fa-phone-alt"></i> For inquiries, please call: 
+                    <a href="tel:+256704143111"><strong>070-4143-111</strong></a>
+                </div>
+            </div>
+
+            <div id="globalMessage" class="message-banner"></div>
+            <div class="support-footer">
+                <i class="fas fa-headset"></i> Need help? 
+                <a href="https://wa.me/256726054037" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a> | 
+                <a href="tel:+256774389892"><i class="fas fa-phone"></i> Call 0774389892</a>
+            </div>
+        </div>
+
+        <div id="admin-tab" class="tab-content">
+            <h3 style="color:#00E5FF; text-align:center;"><i class="fas fa-shield-alt"></i> Admin Portal</h3>
+            <input type="password" id="adminPass" class="modern-input" placeholder="Admin password" style="margin: 20px 0 12px;">
+            <button id="adminLoginBtn" class="btn btn-primary">LOGIN</button>
+            <div id="adminControls" style="display: none; margin-top: 24px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <button class="admin-action-btn" data-action="restart">🔄 RESTART</button>
+                    <button class="admin-action-btn" data-action="reboot">⚙️ REBOOT</button>
+                    <button class="admin-action-btn" data-action="backup">💾 BACKUP</button>
+                    <button class="admin-action-btn" data-action="logs">📜 LOGS</button>
+                </div>
+            </div>
+            <div id="adminMsg" class="message-banner" style="display:none;"></div>
+        </div>
+    </div>
+</div>
+
+<div id="phoneModal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-title"><i class="fas fa-mobile-alt"></i> Payment Details</div>
+        <div id="phoneModalDetails"></div>
+        <div class="payment-network-row">
+            <div class="network-option" data-network="mtn"><i class="fas fa-money-bill-wave"></i> MTN MoMo</div>
+            <div class="network-option active" data-network="airtel"><i class="fas fa-mobile-alt"></i> Airtel Money</div>
+        </div>
+        <input type="tel" id="modalPhoneInput" class="modal-input" placeholder="Phone number (10 digits, e.g., 0779123456)" maxlength="10">
+        <div class="modal-buttons">
+            <button class="modal-btn modal-btn-danger" id="cancelPhoneModal">CANCEL</button>
+            <button class="modal-btn modal-btn-primary" id="proceedToConfirmBtn" disabled>CONTINUE</button>
+        </div>
+    </div>
+</div>
+
+<div id="confirmModal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-title"><i class="fas fa-check-double"></i> Confirm Payment</div>
+        <div id="confirmModalDetails" class="modal-detail"></div>
+        <div class="modal-buttons">
+            <button class="modal-btn modal-btn-danger" id="cancelConfirmModal">BACK</button>
+            <button class="modal-btn modal-btn-success" id="finalPayConfirmBtn">✔️ CONFIRM & PAY</button>
+        </div>
+        <p style="font-size:0.7rem; text-align:center; margin-top:12px; color:#aaa;"><i class="fas fa-shield-alt"></i> Payment prompt will be sent to your phone</p>
+    </div>
+</div>
+
+<div id="processingModal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-title"><i class="fas fa-sync-alt fa-fw"></i> Processing</div>
+        <div id="processingText" style="text-align:center; margin: 8px 0; color: white;">Initializing...</div>
+        <div class="progress-bar-bg"><div class="progress-fill" id="modalProgressFill"></div></div>
+        <div id="activationSummaryContainer" style="display: none;"></div>
+    </div>
+</div>
+
+<script>
+    // API URL - automatically detects if running locally or on Render
+    const API_URL = window.location.origin;
+    
+    let currentSelectedPkg = 'trial';
+    let selectedPaymentMethod = 'airtel';
+    let generatedVoucherCode = '';
+    let trialTimer = null;
+    let pendingPhone = '';
+
+    function showMessage(msg, isError = false) {
+        const msgDiv = document.getElementById('globalMessage');
+        msgDiv.textContent = msg;
+        msgDiv.style.display = 'block';
+        msgDiv.style.background = isError ? 'rgba(255,60,60,0.2)' : 'rgba(0,229,255,0.2)';
+        setTimeout(() => { msgDiv.style.display = 'none'; }, 4000);
+    }
+
+    function showHelpGuidance() {
+        const helpCard = document.getElementById('helpGuidanceCard');
+        helpCard.style.display = 'block';
+        setTimeout(() => {
+            helpCard.style.display = 'none';
+        }, 20000);
+    }
+
+    function isValidPhone(phone) {
+        const cleaned = phone.replace(/\s/g, '');
+        return /^[0-9]{10}$/.test(cleaned);
+    }
+
+    function closeAllModals() {
+        document.getElementById('phoneModal').classList.remove('active');
+        document.getElementById('confirmModal').classList.remove('active');
+        document.getElementById('processingModal').classList.remove('active');
+    }
+
+    function highlightPackage(pkgId) {
+        document.querySelectorAll('.package-card').forEach(card => card.classList.remove('active'));
+        const targetCard = document.querySelector(`.package-card[data-pkg="${pkgId}"]`);
+        if(targetCard) targetCard.classList.add('active');
+        if(pkgId === 'trial') document.getElementById('trialCard')?.classList.add('active');
+        else document.getElementById('trialCard')?.classList.remove('active');
+    }
+
+    function showActivationSummary(packageName, duration, voucherCode) {
+        const container = document.getElementById('activationSummaryContainer');
+        container.innerHTML = `
+            <div class="activation-summary">
+                <div class="summary-package"><i class="fas fa-check-circle"></i> ${packageName} Activated!</div>
+                <div class="voucher-code-display"><strong>Voucher:</strong> <span>${voucherCode}</span></div>
+                <div class="summary-actions">
+                    <button id="summaryCopyBtn" class="summary-btn"><i class="fas fa-copy"></i> Copy Voucher</button>
+                    <button id="summaryShareBtn" class="summary-btn"><i class="fab fa-whatsapp"></i> Share</button>
+                </div>
+                <button id="summaryCloseBtn" class="close-modal-btn">CLOSE</button>
+            </div>
+        `;
+        container.style.display = 'block';
+        
+        document.getElementById('summaryCopyBtn').onclick = () => {
+            navigator.clipboard.writeText(voucherCode);
+            showMessage('Voucher copied!', false);
+        };
+        document.getElementById('summaryShareBtn').onclick = () => {
+            const msg = encodeURIComponent(`🚀 NEXUSLINK: ${packageName} activated! Voucher: ${voucherCode}. Fast internet!`);
+            window.open(`https://wa.me/?text=${msg}`, '_blank');
+        };
+        document.getElementById('summaryCloseBtn').onclick = () => {
+            closeAllModals();
+        };
+    }
+
+    // API Calls
+    async function callAPI(endpoint, data) {
+        try {
+            const response = await fetch(`${API_URL}${endpoint}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            return await response.json();
+        } catch(e) {
+            console.error('API Error:', e);
+            return { success: false, error: 'Network error. Please check your connection.' };
+        }
+    }
+
+    // FREE TRIAL
+    async function activateFreeTrial() {
+        if (trialTimer) clearInterval(trialTimer);
+        
+        const procModal = document.getElementById('processingModal');
+        const progressFill = document.getElementById('modalProgressFill');
+        const procText = document.getElementById('processingText');
+        const summaryContainer = document.getElementById('activationSummaryContainer');
+        
+        procModal.classList.add('active');
+        progressFill.style.width = '0%';
+        procText.innerText = 'Activating free trial...';
+        summaryContainer.style.display = 'none';
+        
+        const result = await callAPI('/api/activate-trial', {});
+        
+        if(result.success) {
+            progressFill.style.width = '100%';
+            procText.innerText = '✅ Activation complete!';
+            document.getElementById('voucherInput').value = result.voucher;
+            showActivationSummary('FREE TRIAL', '15 Minutes', result.voucher);
+            showMessage('🎉 Free trial started! 15 minutes high-speed.', false);
+            showHelpGuidance();
+            
+            // Start countdown
+            let remaining = 15;
+            trialTimer = setInterval(() => {
+                remaining--;
+                if(remaining <= 0) {
+                    clearInterval(trialTimer);
+                    showMessage('⏰ Free trial expired. Purchase a plan.', true);
+                    document.getElementById('voucherInput').value = '';
+                } else if(remaining === 1) {
+                    showMessage('⚠️ Trial ends in 1 minute!', true);
+                }
+            }, 60000);
+        } else {
+            procText.innerText = '❌ Activation failed';
+            showMessage(result.error || 'Activation failed. Please try again.', true);
+            setTimeout(() => closeAllModals(), 2000);
+        }
+    }
+
+    // PAID FLOW
+    async function startPaidFlow(pkgId) {
+        currentSelectedPkg = pkgId;
+        highlightPackage(pkgId);
+        
+        const result = await callAPI('/api/initiate-purchase', { packageId: pkgId });
+        
+        if(!result.success) {
+            showMessage(result.error, true);
+            return;
+        }
+        
+        const phoneModal = document.getElementById('phoneModal');
+        const detailsDiv = document.getElementById('phoneModalDetails');
+        detailsDiv.innerHTML = `
+            <div class="modal-detail">
+                <div class="modal-row"><span>📦 Package:</span><strong>${result.package.name}</strong></div>
+                <div class="modal-row"><span>⏱️ Duration:</span><span>${result.package.duration}</span></div>
+                <div class="modal-row"><span>💰 Amount:</span><span style="color:#FFB347;">UGX ${result.package.price.toLocaleString()}</span></div>
+            </div>
+        `;
+        
+        selectedPaymentMethod = 'airtel';
+        document.querySelectorAll('.network-option').forEach(opt => {
+            opt.classList.remove('active');
+            if(opt.getAttribute('data-network') === 'airtel') opt.classList.add('active');
+        });
+        
+        phoneModal.classList.add('active');
+        document.getElementById('modalPhoneInput').value = '';
+        
+        const phoneInput = document.getElementById('modalPhoneInput');
+        const continueBtn = document.getElementById('proceedToConfirmBtn');
+        
+        const validatePhoneLength = () => {
+            const val = phoneInput.value.trim();
+            continueBtn.disabled = !(val.length === 10 && /^\d+$/.test(val));
+        };
+        
+        phoneInput.oninput = validatePhoneLength;
+        validatePhoneLength();
+    }
+
+    // Network selection
+    document.querySelectorAll('.network-option').forEach(opt => {
+        opt.addEventListener('click', () => {
+            document.querySelectorAll('.network-option').forEach(o => o.classList.remove('active'));
+            opt.classList.add('active');
+            selectedPaymentMethod = opt.getAttribute('data-network');
+        });
+    });
+
+    async function proceedToPaymentConfirm() {
+        const phone = document.getElementById('modalPhoneInput').value.trim();
+        if (!isValidPhone(phone)) {
+            showMessage('Phone number must be exactly 10 digits (e.g., 0779123456)', true);
+            return;
+        }
+        pendingPhone = phone;
+        
+        const result = await callAPI('/api/initiate-purchase', { packageId: currentSelectedPkg });
+        
+        if(!result.success) {
+            showMessage(result.error, true);
+            return;
+        }
+        
+        document.getElementById('phoneModal').classList.remove('active');
+        
+        const confirmModal = document.getElementById('confirmModal');
+        const confirmDetails = document.getElementById('confirmModalDetails');
+        const networkDisplay = selectedPaymentMethod === 'airtel' ? 'Airtel Money' : 'MTN MoMo';
+        confirmDetails.innerHTML = `
+            <div class="modal-row"><span>📞 Phone:</span><strong>${pendingPhone}</strong></div>
+            <div class="modal-row"><span>📦 Package:</span><strong>${result.package.name}</strong></div>
+            <div class="modal-row"><span>⏱️ Duration:</span><span>${result.package.duration}</span></div>
+            <div class="modal-row"><span>💳 Network:</span><strong>${networkDisplay}</strong></div>
+            <div class="modal-total">TOTAL: UGX ${result.package.price.toLocaleString()}</div>
+        `;
+        confirmModal.classList.add('active');
+    }
+
+    async function executePayment() {
+        document.getElementById('confirmModal').classList.remove('active');
+        
+        const procModal = document.getElementById('processingModal');
+        const progressFill = document.getElementById('modalProgressFill');
+        const procText = document.getElementById('processingText');
+        const summaryContainer = document.getElementById('activationSummaryContainer');
+        
+        procModal.classList.add('active');
+        progressFill.style.width = '0%';
+        procText.innerText = 'Initiating payment request...';
+        summaryContainer.style.display = 'none';
+        
+        let step = 0;
+        const steps = [
+            { text: `Sending prompt to ${pendingPhone} (${selectedPaymentMethod === 'airtel' ? 'Airtel' : 'MTN'})...`, width: 25 },
+            { text: 'Waiting for PIN confirmation...', width: 50 },
+            { text: 'Verifying transaction...', width: 75 },
+            { text: 'Payment approved! Activating plan...', width: 100 }
+        ];
+        
+        const progressInterval = setInterval(() => {
+            if(step < steps.length) {
+                procText.innerText = steps[step].text;
+                progressFill.style.width = steps[step].width + '%';
+                step++;
+            }
+        }, 900);
+        
+        const result = await callAPI('/api/process-payment', { 
+            packageId: currentSelectedPkg, 
+            phone: pendingPhone, 
+            network: selectedPaymentMethod 
+        });
+        
+        clearInterval(progressInterval);
+        
+        if(result.success) {
+            progressFill.style.width = '100%';
+            procText.innerText = '✅ Activation complete!';
+            document.getElementById('voucherInput').value = result.voucher;
+            
+            const planNames = {
+                trial: 'FREE TRIAL', guest: 'GUEST', bronze: 'BRONZE', silver: 'SILVER', gold: 'GOLD'
+            };
+            const durations = {
+                trial: '15 Minutes', guest: '12 Hours', bronze: '24 Hours', silver: '7 Days', gold: '30 Days'
+            };
+            
+            showActivationSummary(planNames[currentSelectedPkg], durations[currentSelectedPkg], result.voucher);
+            showMessage(`🎉 ${planNames[currentSelectedPkg]} active!`, false);
+            showHelpGuidance();
+        } else {
+            procText.innerText = '❌ Payment failed';
+            showMessage(result.error || 'Payment processing failed. Please try again.', true);
+            setTimeout(() => closeAllModals(), 3000);
+        }
+    }
+
+    function cancelPaymentFlow() {
+        document.getElementById('paymentConfirmPanel').style.display = 'none';
+        document.getElementById('paymentSection').style.display = 'block';
+        showMessage('Payment cancelled.', false);
+    }
+
+    async function connectWithVoucher() {
+        const voucher = document.getElementById('voucherInput').value.trim();
+        if (!voucher) { showMessage('Enter voucher code', true); return; }
+        
+        showMessage('🔌 Verifying voucher...', false);
+        
+        const result = await callAPI('/api/validate-voucher', { voucher });
+        
+        if(result.success) {
+            showMessage('✅ CONNECTED! Enjoy high-speed internet.', false);
+        } else {
+            showMessage(result.error || '❌ Invalid or expired voucher.', true);
+            showHelpGuidance();
+        }
+    }
+
+    // Admin functions
+    function adminLogin() {
+        const pwd = document.getElementById('adminPass').value;
+        const adminMsgDiv = document.getElementById('adminMsg');
+        if(pwd === 'Josreal@64') {
+            document.getElementById('adminControls').style.display = 'block';
+            adminMsgDiv.style.display = 'block';
+            adminMsgDiv.textContent = '✅ Admin access granted';
+            adminMsgDiv.style.background = 'rgba(0,229,255,0.2)';
+        } else {
+            adminMsgDiv.style.display = 'block';
+            adminMsgDiv.textContent = '❌ Incorrect password';
+            adminMsgDiv.style.background = 'rgba(255,60,60,0.2)';
+        }
+        setTimeout(() => { adminMsgDiv.style.display = 'none'; }, 2500);
+    }
+
+    function adminAction(action) { 
+        showMessage(`ADMIN: ${action.toUpperCase()} triggered`, false); 
+    }
+
+    // Tab switching
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.querySelector(`.tab[data-tab="${tabId}"]`).classList.add('active');
+        document.getElementById(`${tabId}-tab`).classList.add('active');
+        if(tabId === 'admin') {
+            document.getElementById('adminControls').style.display = 'none';
+            document.getElementById('adminPass').value = '';
+        }
+        closeAllModals();
+        document.getElementById('helpGuidanceCard').style.display = 'none';
+    }
+
+    // Event bindings
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => switchTab(tab.getAttribute('data-tab')));
+    });
+    
+    document.getElementById('connectVoucherBtn').addEventListener('click', connectWithVoucher);
+    document.getElementById('freeTrialActionBtn').addEventListener('click', (e) => { e.stopPropagation(); activateFreeTrial(); });
+    
+    document.querySelectorAll('.action-pay-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const card = btn.closest('.package-card');
+            if(card && card.getAttribute('data-pkg')) startPaidFlow(card.getAttribute('data-pkg'));
+        });
+    });
+    
+    document.querySelectorAll('.package-card').forEach(card => {
+        if(card.getAttribute('data-pkg')) {
+            card.addEventListener('click', (e) => {
+                if(!e.target.closest('.inline-action-btn')) {
+                    const pkg = card.getAttribute('data-pkg');
+                    if(pkg === 'trial') activateFreeTrial();
+                    else startPaidFlow(pkg);
+                }
+            });
+        }
+    });
+    
+    document.querySelectorAll('.payment-option').forEach(opt => {
+        opt.addEventListener('click', () => {
+            document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('active'));
+            opt.classList.add('active');
+            selectedPaymentMethod = opt.getAttribute('data-payment');
+        });
+    });
+    
+    document.getElementById('cancelPhoneModal').addEventListener('click', closeAllModals);
+    document.getElementById('proceedToConfirmBtn').addEventListener('click', proceedToPaymentConfirm);
+    document.getElementById('cancelConfirmModal').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.remove('active');
+        closeAllModals();
+    });
+    document.getElementById('finalPayConfirmBtn').addEventListener('click', executePayment);
+    
+    document.getElementById('adminLoginBtn').addEventListener('click', adminLogin);
+    document.querySelectorAll('.admin-action-btn').forEach(btn => {
+        btn.addEventListener('click', () => adminAction(btn.getAttribute('data-action')));
+    });
+    
+    // Initialize
+    highlightPackage('trial');
+    currentSelectedPkg = 'trial';
+    
+    // Session restore
+    const saved = sessionStorage.getItem('nexus_voucher');
+    if(saved) document.getElementById('voucherInput').value = saved;
+</script>
+</body>
+</html>
